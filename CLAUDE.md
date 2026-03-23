@@ -13,7 +13,6 @@ Type `/opensquad` to open the main menu, or use any of these commands:
 
 - `_opensquad/` — Opensquad core files (do not modify manually)
 - `_opensquad/_memory/` — Persistent memory (company context, preferences)
-- `skills/` — Installed skills (integrations, scripts, prompts)
 - `squads/` — User-created squads
 - `squads/{name}/_investigations/` — Sherlock content investigations (profile analyses)
 - `squads/{name}/output/` — Generated content and files
@@ -34,6 +33,35 @@ Type `/opensquad` to open the main menu, or use any of these commands:
 - Do not manually edit files in `_opensquad/core/` unless you know what you're doing
 - Squad YAML files can be edited manually if needed, but prefer using `/opensquad edit`
 - Company context in `_opensquad/_memory/company.md` is loaded for every squad run
+
+## NotebookLM — Contexto de Projetos
+
+O MCP server `notebooklm` está configurado para dar acesso aos notebooks do Google NotebookLM.
+
+**Primeiro uso (uma vez):** diga *"Configure a autenticação do NotebookLM"* → Claude chama `setup_auth` → janela Chrome abre para login Google → credenciais salvas localmente.
+
+**Workflow padrão:**
+1. Crie um notebook em notebooklm.google.com — adicione PDFs, docs, sites, briefing como fontes
+2. Copie a URL do notebook
+3. No chat: *"Leia este notebook e execute: [URL] — [briefing]"*
+4. Claude registra o notebook (`add_notebook`), seleciona (`select_notebook`) e lê o contexto (`ask_question`)
+
+**Ferramentas disponíveis:** `setup_auth`, `add_notebook`, `select_notebook`, `ask_question`, `get_notebook`, `list_notebooks`.
+
+## Eficiência — Regras de Ouro
+
+**Objetivo: máximo resultado, mínimo de tokens.**
+
+- **Vá direto ao ponto.** Sem introduções, sem recapitulações, sem "Vou agora fazer X". Execute e entregue.
+- **Sem resumos no final.** Não repita o que acabou de fazer — o usuário pode ler o diff/output.
+- **Leituras paralelas.** Sempre que precisar ler múltiplos arquivos independentes, use chamadas paralelas de ferramentas.
+- **Leia só o necessário.** Prefira `limit`/`offset` em arquivos grandes. Não leia arquivos inteiros se só precisa de uma seção.
+- **Sem confirmações desnecessárias.** Execute tarefas claras diretamente — pergunte só quando houver ambiguidade real.
+- **Sem perguntas redundantes.** Se o contexto já responde, não pergunte. Use o que já sabe.
+- **Respostas curtas por padrão.** 1–3 frases quando possível. Use listas só quando genuinamente necessário.
+- **Sem emojis** a menos que o usuário peça.
+- **Markdown só quando útil** — não force formatação em respostas simples.
+- **Código sem comentários extras** — não documente o óbvio, não adicione type hints/docstrings onde não existiam.
 
 ## Browser Sessions
 
